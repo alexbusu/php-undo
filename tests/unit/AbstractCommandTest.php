@@ -19,6 +19,7 @@ class AbstractCommandTest extends TestCase
         $this->command = new class($this->parameters) extends AbstractCommand {
             public $executeWasCalled = false;
             public $undoWasCalled = false;
+            public $undoCallCount = 0;
             public $serializeWakeupWasCalled = false;
             public $wakeupWasCalled = false;
 
@@ -30,6 +31,7 @@ class AbstractCommandTest extends TestCase
             public function undo()
             {
                 $this->undoWasCalled = true;
+                $this->undoCallCount++;
             }
 
             public function __wakeup()
@@ -68,6 +70,15 @@ class AbstractCommandTest extends TestCase
     {
         self::assertFalse($this->command->undoWasCalled, 'undo should not be called yet');
         $this->command->undo();
+        self::assertTrue($this->command->undoWasCalled, 'undo should be called');
+    }
+
+    public function testCommandUndoTwice()
+    {
+        self::assertSame(0, $this->command->undoCallCount, 'undo should not be called yet');
+        $this->command->undo();
+        $this->command->undo();
+        self::assertSame(2, $this->command->undoCallCount, 'undo should be called twice');
         self::assertTrue($this->command->undoWasCalled, 'undo should be called');
     }
 }
