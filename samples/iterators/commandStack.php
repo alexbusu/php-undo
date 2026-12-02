@@ -15,7 +15,7 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
 
     private $rollback = false;
 
-    function __construct(array $commands)
+    public function __construct(array $commands)
     {
         /**
          * For command collections we will store in 'parameters' property the list of commandInterface() commands
@@ -26,7 +26,7 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
     /**
      * @return int
      */
-    public function key()
+    public function key(): mixed
     {
         return $this->position;
     }
@@ -56,7 +56,7 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
         }
     }
 
-    public function rewind()
+    public function rewind(): void
     {
         $this->position = 0;
     }
@@ -64,7 +64,7 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
     /**
      * @return bool
      */
-    public function valid()
+    public function valid(): bool
     {
         return isset($this->parameters[$this->position]);
     }
@@ -72,12 +72,12 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
     /**
      * @return commandInterface
      */
-    public function current()
+    public function current(): mixed
     {
         return $this->parameters[$this->position];
     }
 
-    public function next()
+    public function next(): void
     {
         ++$this->position;
     }
@@ -90,7 +90,7 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
         $this->undo();
     }
 
-    public function prev()
+    public function prev(): void
     {
         --$this->position;
     }
@@ -116,7 +116,7 @@ class commandStack extends AbstractCommand implements commandIteratorInterface, 
         }
     }
 
-    public function fastForward()
+    public function fastForward(): void
     {
         $this->position = count($this->parameters) - 1;
     }

@@ -3,7 +3,6 @@
 namespace command;
 
 use PHPUnit\Framework\TestCase;
-use samples\command;
 
 class AbstractCommandTest extends TestCase
 {
@@ -57,6 +56,19 @@ class AbstractCommandTest extends TestCase
         self::assertTrue($this->command->serializeWakeupWasCalled, '::__wakeup() was not called');
         self::assertTrue($this->command->wakeupWasCalled, '::wakeup() was not called');
         self::assertSame($this->parameters, $this->command->getInputParameters());
+    }
+
+    public function testProvisionMergesIntoExistingParameters()
+    {
+        $this->command->provision([
+            'new' => 'updated',
+            'extra' => 'value',
+        ]);
+        self::assertSame([
+            'old' => 'state',
+            'new' => 'updated',
+            'extra' => 'value',
+        ], $this->command->getInputParameters());
     }
 
     public function testCommandExecute()
