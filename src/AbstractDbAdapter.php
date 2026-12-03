@@ -23,7 +23,7 @@ abstract class AbstractDbAdapter extends AbstractCommandPacker implements comman
         $command->save();
         if (($messages = $command->getMessages())) {
             throw new \Exception(sprintf(
-                'Unable to save \\%s model: %s', get_class($command), implode(', ', array_map(function ($v) {
+                'Unable to save \\%s model: %s', $command::class, implode(', ', array_map(function ($v) {
                     /** @var MessageInterface $v */
                     return $v->getMessage();
                 }, $messages))
@@ -64,7 +64,7 @@ abstract class AbstractDbAdapter extends AbstractCommandPacker implements comman
         if (!($this instanceof commandInterface)) {
             throw new \Exception(
                 sprintf(
-                    'Expected instance of %s object, got %s', commandInterface::class, get_class($this)
+                    'Expected instance of %s object, got %s', commandInterface::class, static::class
                 )
             );
         }

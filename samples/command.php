@@ -13,7 +13,7 @@ class command extends AbstractDbAdapter
     /** @var \command\commandInterface $command */
     private $command;
 
-    function __construct($commandId = 0)
+    public function __construct($commandId = 0)
     {
         if (is_numeric($commandId) && $commandId) {
             $this->command = $this->getById($commandId);
